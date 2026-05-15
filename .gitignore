@@ -18,3 +18,4 @@ deploy.sh
 admin/node_modules/
 admin/dist/
 deploy.sh
+checkpoints/

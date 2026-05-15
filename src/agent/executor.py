@@ -106,8 +106,17 @@ def _get_all_tools() -> list:
 
 
 def agent_node(state: AgentState) -> dict:
-    tools = _get_all_tools()
+    all_tools = _get_all_tools()
     messages = state.get("messages", [])
+
+    # Needle tool pre-selection: filter to most relevant tools
+    from src.tools.needle_router import select_tools
+    query = ""
+    for msg in reversed(messages):
+        if hasattr(msg, "type") and msg.type == "human":
+            query = msg.content if isinstance(msg.content, str) else ""
+            break
+    tools = select_tools(query, all_tools) if query else all_tools
 
     session_mgr = get_session_manager()
     channel = state.get("channel", "default")
