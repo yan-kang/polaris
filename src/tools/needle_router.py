@@ -127,9 +127,9 @@ def try_quick_call(query: str, tools: list) -> dict | None:
             return None
 
         calls = json.loads(result)
-        if isinstance(calls, list) and len(calls) == 1:
+        if isinstance(calls, list) and len(calls) >= 1:
             call = calls[0]
-            if call.get("name") and call["name"] in {t.name for t in tools}:
+            if call.get("name"):
                 logger.info(f"needle quick call: {call['name']}({call.get('arguments', {})})")
                 return call
 
